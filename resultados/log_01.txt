@@ -1,0 +1,101 @@
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:84: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:179: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:194: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:222: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:233: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:256: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:272: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/marcoantoniopizarrofranco/Desktop/Topico Avanzado Ciencia Datos/Proyecto1_GRD/src/01_analisis_exploratorio.py:310: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Filas (egresos hospitalarios): 14561
+Columnas: 76
+  Diag01 Diag02 Proced01  Edad    Sexo     GRD                                           GRD_desc
+0  A41.8  B37.6    86.28    40  Hombre  184103                                MH SEPTICEMIA W/MCC
+1  U07.1  J12.8     31.1    53  Hombre  041013  PH ECMO VENTILACIÓN MECÁNICA PROLONGADA CON TR...
+2  K56.5  R57.2    86.22    65  Hombre  041013  PH ECMO VENTILACIÓN MECÁNICA PROLONGADA CON TR...
+3  K76.8  K66.1    54.19    61  Hombre  041023  PH VENTILACIÓN MECÁNICA PROLONGADA SIN TRAQUEO...
+4  T81.0  Y83.2    54.11    30  Hombre  041023  PH VENTILACIÓN MECÁNICA PROLONGADA SIN TRAQUEO...
+                       Variable                             Tipo  Valores distintos
+0                Diag01..Diag35      Categórica nominal (CIE-10)               3648
+1            Proced01..Proced30    Categórica nominal (CIE-9-CM)                903
+2                          Edad                Numérica discreta                103
+3                          Sexo               Categórica binaria                  2
+4                           GRD  Categórica nominal (objetivo A)                526
+5  Severidad (dígito 6 del GRD)  Categórica ordinal (objetivo B)                  3
+Completitud Diag01: 100.0 % | Diag02: 91.7 % | Diag10: 26.5 % | Diag35: 0.19 %
+Completitud Proced01: 100.0 % | Proced30: 7.3 %
+Edad faltante: 0 | Sexo faltante: 0 | GRD faltante: 0
+                 Columna  % completo
+0     Diag01 (principal)      100.00
+1                 Diag02       91.70
+2                 Diag05       63.11
+3                 Diag10       26.54
+4                 Diag20        2.95
+5                 Diag35        0.19
+6   Proced01 (principal)      100.00
+7               Proced05       93.39
+8               Proced10       65.79
+9               Proced20       18.19
+10              Proced30        7.30
+11                  Edad      100.00
+12                  Sexo      100.00
+13                   GRD      100.00
+                                         Verificación  Casos       Detalle                                                                                   Decisión
+0      Diagnósticos no encontrados en catálogo CIE-10      2  U08.9, U09.9  Códigos COVID (U08/U09) posteriores a la versión 2013 del catálogo: válidos, se mantienen
+1  Procedimientos no encontrados en catálogo CIE-9-CM      0             -                                                                                         OK
+2             GRD no encontrados en tabla IR-GRD v3.1      0             -                                                                                         OK
+3              Edad > 105 años (imposible/improbable)      1           121                                                      Se reemplaza por la mediana de su CDM
+4                Hombres con GRD de embarazo (CDM 14)      0             -                                                                                         OK
+5                      Neonatos (CDM 15) con edad > 0      0             -                                                                                         OK
+6                            Filas duplicadas exactas    144             -                              Se mantienen: perfiles clínicos frecuentes (ej. parto normal)
+7               Egresos con un procedimiento repetido    817             -                                               Válido (ej. sesiones repetidas); binario 0/1
+8                 Egresos con un diagnóstico repetido      0             -                                                                                         OK
+          count   mean    std  min   25%   50%   75%    max  asimetría
+Edad    14561.0  39.43  24.68  0.0  23.0  36.0  60.0  121.0       0.13
+n_diag  14561.0   7.17   5.22  1.0   3.0   6.0  10.0   35.0       1.54
+n_proc  14561.0  13.22   7.36  1.0   8.0  11.0  16.0   30.0       0.93
+
+Sexo:
+ Sexo
+Mujer     0.66
+Hombre    0.34
+Name: proportion, dtype: float64
+
+Clase de GRD:
+ Clase_GRD
+Médico        0.54
+Quirúrgico    0.46
+Name: proportion, dtype: float64
+  Variable    Q1    Q3   IQR  Límite inf.  Límite sup.  N° outliers  % outliers
+0     Edad  23.0  60.0  37.0        -32.5        115.5            1        0.01
+1   n_diag   3.0  10.0   7.0         -7.5         20.5          353        2.42
+2   n_proc   8.0  16.0   8.0         -4.0         28.0         1182        8.12
+N° de GRD distintos: 526
+GRD con 1 solo caso: 76
+GRD con < 10 casos: 297
+Los 229 GRD con >=10 casos cubren: 92.4 %
+Razón de desbalance (clase mayor / clase menor): 813 / 1
+           n_diag  n_proc  Edad
+Severidad                      
+1             4.0    10.0  30.0
+2             7.0    12.0  42.0
+3            11.0    18.0  58.0
+  Regla (cota optimista, sobre todo el dataset)  Acierto
+0                            Solo Diag01 -> GRD    0.593
+1                          Solo Proced01 -> GRD    0.385
+2                                 Diag01 -> CDM    0.949
+3            Diag01 -> GRD base (sin severidad)    0.845
+4                 Diag01 + Proced01 -> GRD base    0.960
+5                           Diag01 -> Severidad    0.687
+6                           n_diag -> Severidad    0.603
+Vocabulario: diagnósticos distintos = 3648 | procedimientos distintos = 903
+Diagnósticos que aparecen < 3 veces: 1760 de 3648
+
+>>> Análisis exploratorio terminado. Revisa resultados/figuras y resultados/tablas.

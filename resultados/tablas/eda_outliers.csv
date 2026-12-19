@@ -1,0 +1,4 @@
+Variable,Q1,Q3,IQR,Límite inf.,Límite sup.,N° outliers,% outliers
+Edad,23.0,60.0,37.0,-32.5,115.5,1,0.01
+n_diag,3.0,10.0,7.0,-7.5,20.5,353,2.42
+n_proc,8.0,16.0,8.0,-4.0,28.0,1182,8.12

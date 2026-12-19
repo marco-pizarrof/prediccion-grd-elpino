@@ -1,0 +1,105 @@
+X_train: (10192, 3690) | X_val: (2184, 3690) (filas = egresos, columnas = variables)
+Tarea A -> 9416 train / 2019 val, 229 clases
+Tarea B -> 10192 train / 2184 val, 3 clases [5118 2414 2660]
+  [A] Dummy (clase más frecuente)                   F1-macro=0.0005  Acc=0.0604  BalAcc=0.0044
+  [B] Dummy (clase más frecuente)                   F1-macro=0.2229  Acc=0.5023  BalAcc=0.3333
+
+Regresión Logística - Tarea A
+  [A] LogReg C=0.01 peso=None                       F1-macro=0.0949  Acc=0.4690  BalAcc=0.1233
+  [A] LogReg C=0.1 peso=None                        F1-macro=0.3515  Acc=0.6691  BalAcc=0.3582
+  [A] LogReg C=1 peso=None                          F1-macro=0.5033  Acc=0.7434  BalAcc=0.4997
+  [A] LogReg C=10 peso=None                         F1-macro=0.5369  Acc=0.7558  BalAcc=0.5313
+  [A] LogReg C=100 peso=None                        F1-macro=0.5259  Acc=0.7410  BalAcc=0.5269
+  [A] LogReg C=0.01 peso=balanced                   F1-macro=0.3816  Acc=0.5270  BalAcc=0.4461
+  [A] LogReg C=0.1 peso=balanced                    F1-macro=0.5154  Acc=0.6721  BalAcc=0.5425
+  [A] LogReg C=1 peso=balanced                      F1-macro=0.5449  Acc=0.7380  BalAcc=0.5558
+  [A] LogReg C=10 peso=balanced                     F1-macro=0.5571  Acc=0.7538  BalAcc=0.5637
+  [A] LogReg C=100 peso=balanced                    F1-macro=0.5343  Acc=0.7370  BalAcc=0.5353
+
+Regresión Logística - Tarea B
+  [B] LogReg C=0.01 peso=None                       F1-macro=0.7893  Acc=0.8237  BalAcc=0.7703
+  [B] LogReg C=0.1 peso=None                        F1-macro=0.8798  Acc=0.8961  BalAcc=0.8654
+  [B] LogReg C=1 peso=None                          F1-macro=0.9226  Acc=0.9318  BalAcc=0.9139
+  [B] LogReg C=10 peso=None                         F1-macro=0.9277  Acc=0.9377  BalAcc=0.9220
+  [B] LogReg C=100 peso=None                        F1-macro=0.9223  Acc=0.9322  BalAcc=0.9169
+  [B] LogReg C=0.01 peso=balanced                   F1-macro=0.8262  Acc=0.8462  BalAcc=0.8198
+  [B] LogReg C=0.1 peso=balanced                    F1-macro=0.8937  Acc=0.9061  BalAcc=0.8888
+  [B] LogReg C=1 peso=balanced                      F1-macro=0.9256  Acc=0.9345  BalAcc=0.9211
+  [B] LogReg C=10 peso=balanced                     F1-macro=0.9251  Acc=0.9354  BalAcc=0.9208
+  [B] LogReg C=100 peso=balanced                    F1-macro=0.9207  Acc=0.9309  BalAcc=0.9166
+
+Random Forest - Tarea A
+  [A] RF n=100 hoja=1 peso=None                     F1-macro=0.3804  Acc=0.6672  BalAcc=0.3876
+  [A] RF n=100 hoja=2 peso=None                     F1-macro=0.2829  Acc=0.5993  BalAcc=0.3044
+  [A] RF n=100 hoja=4 peso=None                     F1-macro=0.2235  Acc=0.5622  BalAcc=0.2509
+  [A] RF n=300 hoja=1 peso=None                     F1-macro=0.3958  Acc=0.6731  BalAcc=0.4047
+  [A] RF n=300 hoja=2 peso=None                     F1-macro=0.2948  Acc=0.6028  BalAcc=0.3164
+  [A] RF n=300 hoja=4 peso=None                     F1-macro=0.2278  Acc=0.5656  BalAcc=0.2573
+  [A] RF n=100 hoja=1 peso=balanced_subsample       F1-macro=0.4585  Acc=0.6860  BalAcc=0.4625
+  [A] RF n=100 hoja=2 peso=balanced_subsample       F1-macro=0.4736  Acc=0.6612  BalAcc=0.5055
+  [A] RF n=100 hoja=4 peso=balanced_subsample       F1-macro=0.4313  Acc=0.6157  BalAcc=0.4838
+  [A] RF n=300 hoja=1 peso=balanced_subsample       F1-macro=0.4578  Acc=0.6899  BalAcc=0.4647
+  [A] RF n=300 hoja=2 peso=balanced_subsample       F1-macro=0.4917  Acc=0.6781  BalAcc=0.5279
+  [A] RF n=300 hoja=4 peso=balanced_subsample       F1-macro=0.4608  Acc=0.6305  BalAcc=0.5103
+
+Random Forest - Tarea B
+  [B] RF n=100 hoja=1 peso=None                     F1-macro=0.8429  Acc=0.8677  BalAcc=0.8288
+  [B] RF n=100 hoja=2 peso=None                     F1-macro=0.8258  Acc=0.8553  BalAcc=0.8137
+  [B] RF n=100 hoja=4 peso=None                     F1-macro=0.7905  Acc=0.8288  BalAcc=0.7761
+  [B] RF n=300 hoja=1 peso=None                     F1-macro=0.8502  Acc=0.8736  BalAcc=0.8357
+  [B] RF n=300 hoja=2 peso=None                     F1-macro=0.8289  Acc=0.8576  BalAcc=0.8163
+  [B] RF n=300 hoja=4 peso=None                     F1-macro=0.7943  Acc=0.8315  BalAcc=0.7799
+  [B] RF n=100 hoja=1 peso=balanced_subsample       F1-macro=0.8376  Acc=0.8626  BalAcc=0.8224
+  [B] RF n=100 hoja=2 peso=balanced_subsample       F1-macro=0.8282  Acc=0.8480  BalAcc=0.8273
+  [B] RF n=100 hoja=4 peso=balanced_subsample       F1-macro=0.8067  Acc=0.8255  BalAcc=0.8086
+  [B] RF n=300 hoja=1 peso=balanced_subsample       F1-macro=0.8399  Acc=0.8654  BalAcc=0.8250
+  [B] RF n=300 hoja=2 peso=balanced_subsample       F1-macro=0.8271  Acc=0.8471  BalAcc=0.8266
+  [B] RF n=300 hoja=4 peso=balanced_subsample       F1-macro=0.8056  Acc=0.8255  BalAcc=0.8090
+
+HistGradientBoosting - Tarea B
+  [B] HGB lr=0.05 hojas=15 peso=None                F1-macro=0.9074  Acc=0.9180  BalAcc=0.9005
+  [B] HGB lr=0.05 hojas=31 peso=None                F1-macro=0.9076  Acc=0.9180  BalAcc=0.9016
+  [B] HGB lr=0.1 hojas=15 peso=None                 F1-macro=0.9087  Acc=0.9185  BalAcc=0.9027
+  [B] HGB lr=0.1 hojas=31 peso=None                 F1-macro=0.9063  Acc=0.9171  BalAcc=0.9008
+  [B] HGB lr=0.2 hojas=15 peso=None                 F1-macro=0.9075  Acc=0.9185  BalAcc=0.9017
+  [B] HGB lr=0.2 hojas=31 peso=None                 F1-macro=0.9055  Acc=0.9158  BalAcc=0.9004
+  [B] HGB lr=0.05 hojas=15 peso=balanced            F1-macro=0.9018  Acc=0.9121  BalAcc=0.8998
+  [B] HGB lr=0.05 hojas=31 peso=balanced            F1-macro=0.9021  Acc=0.9125  BalAcc=0.9015
+  [B] HGB lr=0.1 hojas=15 peso=balanced             F1-macro=0.9085  Acc=0.9180  BalAcc=0.9067
+  [B] HGB lr=0.1 hojas=31 peso=balanced             F1-macro=0.9053  Acc=0.9148  BalAcc=0.9035
+  [B] HGB lr=0.2 hojas=15 peso=balanced             F1-macro=0.9024  Acc=0.9125  BalAcc=0.9007
+  [B] HGB lr=0.2 hojas=31 peso=balanced             F1-macro=0.9031  Acc=0.9130  BalAcc=0.9010
+
+Técnicas de balanceo - Tarea A (LogReg C=10)
+  [A] LogReg + Sin balanceo                         F1-macro=0.5369  Acc=0.7558  BalAcc=0.5313
+  [A] LogReg + class_weight=balanced                F1-macro=0.5571  Acc=0.7538  BalAcc=0.5637
+  [A] LogReg + RandomOverSampler                    F1-macro=0.5110  Acc=0.7301  BalAcc=0.5145
+  [A] LogReg + RandomUnderSampler                   F1-macro=0.4140  Acc=0.5032  BalAcc=0.4723
+  [A] LogReg + SMOTE                                F1-macro=0.5355  Acc=0.7385  BalAcc=0.5361
+
+Técnicas de balanceo - Tarea B (LogReg C=10)
+  [B] LogReg + Sin balanceo                         F1-macro=0.9277  Acc=0.9377  BalAcc=0.9220
+  [B] LogReg + class_weight=balanced                F1-macro=0.9251  Acc=0.9354  BalAcc=0.9208
+  [B] LogReg + RandomOverSampler                    F1-macro=0.9286  Acc=0.9382  BalAcc=0.9242
+  [B] LogReg + RandomUnderSampler                   F1-macro=0.9181  Acc=0.9277  BalAcc=0.9182
+  [B] LogReg + SMOTE                                F1-macro=0.9271  Acc=0.9368  BalAcc=0.9230
+  [B] LogReg + SMOTE + Tomek                        F1-macro=0.9296  Acc=0.9391  BalAcc=0.9255
+Guardado: mejor_LogReg_tareaA.joblib -> LogisticRegression(C=10, class_weight='balanced', max_iter=3000, solver='lbfgs')
+Guardado: mejor_LogReg_tareaB.joblib -> LogisticRegression(C=10, max_iter=3000, solver='lbfgs')
+Guardado: mejor_RandomForest_tareaA.joblib -> RandomForestClassifier(class_weight='balanced_subsample', min_samples_leaf=2,
+                       n_estimators=300, n_jobs=-1, random_state=42)
+Guardado: mejor_RandomForest_tareaB.joblib -> RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=42)
+Guardado: mejor_HistGB_tareaB.joblib -> HistGradientBoostingClassifier(early_stopping=True, max_iter=400,
+                               max_leaf_nodes=15, random_state=42)
+   tarea  ...  roc_auc_ovr_macro
+10     A  ...           0.987837
+32     A  ...           0.987288
+0      A  ...           0.500000
+15     B  ...           0.983292
+48     B  ...           0.979722
+37     B  ...           0.966371
+1      B  ...           0.500000
+
+[7 rows x 6 columns]
+
+>>> Modelos clásicos terminados.

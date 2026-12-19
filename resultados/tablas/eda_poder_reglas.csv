@@ -1,0 +1,8 @@
+"Regla (cota optimista, sobre todo el dataset)",Acierto
+Solo Diag01 -> GRD,0.593
+Solo Proced01 -> GRD,0.385
+Diag01 -> CDM,0.949
+Diag01 -> GRD base (sin severidad),0.845
+Diag01 + Proced01 -> GRD base,0.96
+Diag01 -> Severidad,0.687
+n_diag -> Severidad,0.603

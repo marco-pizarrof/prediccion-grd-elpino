@@ -1,0 +1,190 @@
+% =============================================================================
+% contenido_paper.tex — Cuerpo del paper (se incluye desde los dos archivos
+% principales: paper_GRD_IEEE_Access.tex y paper_GRD_IEEEtran.tex).
+% Todas las cifras provienen de Proyecto1_GRD/resultados/tablas/*.csv
+% =============================================================================
+
+\section{Introduction}
+\label{sec:intro}
+Diagnosis-Related Groups (DRGs) classify hospital discharges into groups that are clinically coherent and have similar resource consumption~\cite{fetter1980}. In Chile, public hospitals are reimbursed by the National Health Fund (FONASA) according to the International Refined DRG system (IR-DRG v3.1), where every DRG has a relative weight and a price. The DRG is assigned by grouper software from the codes written by clinical coders: the principal and secondary diagnoses (ICD-10), the procedures (ICD-9-CM), age and sex, among other fields. Coding is slow and error-prone, and every error directly changes the hospital's income: an under-coded case loses revenue, while an over-coded case may be audited.
+
+This work studies whether machine learning (ML) can predict the DRG of a discharge from its coded clinical information, to support coders with a ranked list of suggested DRGs and to flag inconsistent cases. We use 14,561 discharges from Hospital El Pino (Santiago, Chile). The problem is challenging because the target has hundreds of classes with a strongly long-tailed distribution, and because the input is a high-dimensional, sparse set of codes.
+
+\section{Related Work}
+\label{sec:related}
+DRGs were introduced by Fetter \emph{et al.}~\cite{fetter1980} as a case-mix system built from expert-defined rules, and current groupers still follow deterministic decision logic. Gartner \emph{et al.}~\cite{gartner2015} were among the first to treat DRG assignment as a supervised learning problem: they predicted the DRG \emph{early}, from the partial information available during the stay, using feature selection and classical classifiers, and showed that early predictions improve hospital resource allocation. Islam \emph{et al.}~\cite{islam2021deepdrg} moved to deep learning (DeepDRG), training neural networks on structured diagnosis and procedure codes to predict the DRG in real time, which is the closest setting to ours. In contrast, Liu \emph{et al.}~\cite{liu2021early} and Wang \emph{et al.}~\cite{wang2024drgllama} predicted DRGs from \emph{free-text} clinical notes, the former with neural text models to also estimate hospital cost, and the latter by fine-tuning a large language model (DRG-LLaMA) on MIMIC-IV discharge summaries, reaching a macro-F1 of 0.327, a top-1 accuracy of 52.0\% and a macro AUC of 0.986.
+
+Contrasting these works reveals two trade-offs. First, text-based approaches~\cite{liu2021early,wang2024drgllama} can act before coding is finished but face a harder, noisier input, whereas code-based approaches~\cite{gartner2015,islam2021deepdrg} assume coded data and therefore reach higher accuracy. Second, there is no consensus on the best model family: deep networks dominate unstructured text, but on tabular data tree-based and linear models are frequently as good or better~\cite{grinsztajn2022}. Finally, all these studies face a long-tailed label distribution, for which re-sampling~\cite{chawla2002smote,tomek1976} and class-sensitive learning~\cite{zhang2023longtail} have been proposed. Our study follows the code-based line, uses data from a Chilean public hospital (not covered by the cited works), and explicitly compares classical ML and deep learning, as well as several imbalance-handling techniques, under the same protocol.
+
+\section{Objectives}
+\label{sec:objectives}
+The general objective is to build and compare ML models that predict the IR-DRG of a discharge from its diagnoses, procedures, age and sex. Specific objectives are: (i) to analyze the completeness, correctness and outliers of the dataset; (ii) to design input features and outputs justified by that analysis; (iii) to compare at least two ML techniques, selecting hyperparameters and architecture experimentally; and (iv) to evaluate the selected models with metrics suited to class imbalance, including the economic impact of errors. Two tasks are defined: \textbf{Task A} predicts the full 6-digit DRG, and \textbf{Task B} predicts only its severity level (minor, moderate, major), which is the component that changes the price within a base DRG.
+
+\section{Materials and Methods}
+\label{sec:methods}
+\subsection{Dataset}
+The dataset contains 14,561 discharges with 68 columns: 35 diagnosis fields (ICD-10, the first being the principal diagnosis), 30 procedure fields (ICD-9-CM), age, sex and the IR-DRG. The DRG code has the structure \texttt{CC T BB S}: major diagnostic category (MDC, 22 present), DRG type, base DRG and severity level \texttt{S}~$\in\{1,2,3\}$. Auxiliary catalogs (ICD-10, ICD-9-CM and the IR-DRG v3.1 table with FONASA 2016 prices) were used to validate codes and to price errors. Patients are 66\% female (obstetrics is the main service) with a mean age of 39.4 years (SD 24.7); 54\% of DRGs are medical and 46\% surgical.
+
+\subsection{Exploratory Data Analysis}
+\label{sec:eda}
+\emph{Completeness.} The principal diagnosis, principal procedure, age, sex and DRG are 100\% complete. Secondary fields are progressively empty (e.g., Diag10: 26.5\%, Diag35: 0.2\%), which is structural (a patient does not have 35 diagnoses), so no imputation was applied.
+\emph{Correctness.} All DRGs and procedures exist in the official catalogs; only two diagnosis codes (U08.9, U09.9, COVID-19 related) are absent from the 2013 ICD-10 catalog but are valid. No male patient has an obstetric MDC and no newborn MDC has age $>0$. One age of 121 years was treated as an error and replaced by the median age of its MDC. There are 144 duplicated rows, kept because they represent frequent clinical profiles (e.g., uncomplicated deliveries), and 817 discharges with a repeated procedure (e.g., dialysis sessions), which a binary representation handles naturally.
+\emph{Outliers.} Using the interquartile-range rule, 2.4\% of discharges have an unusually high number of diagnoses ($>20$) and 8.1\% of procedures ($>28$). They correspond to complex intensive-care patients and were kept because they carry the severity signal. Table~\ref{tab:desc} summarizes the numeric variables.
+
+\begin{table}[!t]
+\caption{Descriptive statistics of numeric variables ($n$ = 14,561).}
+\label{tab:desc}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Variable & Mean & SD & Min & Q1 & Median & Q3/Max \\
+\midrule
+Age (years) & 39.4 & 24.7 & 0 & 23 & 36 & 60 / 121 \\
+\# diagnoses & 7.2 & 5.2 & 1 & 3 & 6 & 10 / 35 \\
+\# procedures & 13.2 & 7.4 & 1 & 8 & 11 & 16 / 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Target distribution.} The 526 DRGs follow a long-tailed distribution (Fig.~\ref{fig:eda}a): the most frequent DRG (cesarean section, 146101) has 813 cases, while 76 DRGs have a single case and 297 have fewer than 10. The 229 DRGs with at least 10 cases cover 92.4\% of the discharges. Severity is moderately imbalanced: 50.2\% minor, 23.7\% moderate and 26.1\% major. Fig.~\ref{fig:eda}b shows that the number of diagnoses grows with severity (medians 4, 7 and 11), i.e., severity is driven by secondary diagnoses (comorbidities and complications). Simple lookup rules confirm the role of each input: the principal diagnosis alone determines the MDC in 94.9\% of cases, and principal diagnosis plus principal procedure determine the base DRG in 96.0\% of cases, but the principal diagnosis determines severity in only 68.7\% of cases.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig1_eda.png}
+\caption{Exploratory analysis. (a) Discharges per DRG in rank order (log scale) and cumulative coverage: a long-tailed distribution. (b) Number of diagnoses per discharge by severity level.}
+\label{fig:eda}
+\end{figure*}
+
+\subsection{Model Design: Inputs and Outputs}
+\label{sec:design}
+Guided by the EDA, each discharge is represented as a ``bag of codes'' (multi-hot vector), similar to bag-of-words in text mining. Five groups of binary features are built: the principal diagnosis (\texttt{DP\_}, it defines the MDC), every diagnosis in any position (\texttt{D\_}, comorbidities define severity), the 3-character ICD-10 category of every diagnosis (\texttt{DC\_}, it generalizes rare codes), the principal procedure (\texttt{PP\_}, it separates surgical from medical DRGs) and every procedure (\texttt{P\_}). Codes appearing in fewer than three training discharges are discarded (1,760 of 3,648 diagnoses are that rare). Seven numeric features are added because the grouper uses them: standardized age, sex, number of diagnoses and procedures, and indicators for newborn, pediatric ($<15$) and elderly ($\geq65$) patients. The result is a sparse matrix with 3,690 features. The vocabulary and the scaling are learned only from the training set to avoid data leakage.
+
+The outputs are the DRG (Task A, 229 classes with $\geq10$ cases) and the severity level (Task B, 3 classes, all discharges). DRGs with fewer than 10 cases were excluded from Task A because they cannot be learned or evaluated reliably (with 10 cases, about 7 remain for training).
+
+\subsection{Data Partitioning, Cost Function and Metrics}
+The data were split into training (70\%, 10,192), validation (15\%, 2,184) and test (15\%, 2,185) sets, \emph{stratified} by DRG so that every DRG keeps its proportion in each set (rare DRGs were stratified by severity). The validation set was used for every model and hyperparameter decision; the test set was used only once, for the final report.
+
+All models minimize the categorical cross-entropy $\mathcal{L} = -\frac{1}{N}\sum_{i} w_{y_i}\log \hat{p}_{i,y_i}$, where $w_{y_i}$ are optional class weights. Because of the imbalance, the main selection metric is the \textbf{macro-F1}, which gives the same importance to every class; accuracy is misleading here (a majority-class baseline reaches 50.3\% accuracy in Task B with no skill). We also report balanced accuracy, macro precision and recall, top-$k$ accuracy (useful for suggestion lists), one-vs-rest ROC-AUC, log-loss, a 95\% bootstrap confidence interval of macro-F1, and the absolute error in Chilean pesos computed with the FONASA price of the true and predicted DRGs.
+
+\subsection{Machine Learning Techniques}
+Four families were compared, chosen to cover linear, ensemble and deep models: (1) a majority-class \emph{baseline}; (2) multinomial \emph{logistic regression} with L2 penalty, a fast and interpretable linear model well suited to sparse inputs; (3) \emph{random forest}, a bagging ensemble of decision trees that captures non-linear interactions; (4) \emph{histogram gradient boosting} (Task B only, since with 229 classes it would need 229 trees per iteration); and (5) a \emph{multilayer perceptron} (MLP) implemented in Keras/TensorFlow, which learns interactions between codes through hidden layers. Two deep variants based on learned 64-dimensional code \emph{embeddings}, aggregated by average pooling or by an LSTM, were also evaluated. Six imbalance strategies were compared on the training set only: none, class weights, random over-sampling, random under-sampling, SMOTE~\cite{chawla2002smote} and SMOTE with Tomek links~\cite{tomek1976}, using scikit-learn and imbalanced-learn~\cite{pedregosa2011,lemaitre2017}.
+
+\section{Experiments and Results}
+\label{sec:results}
+\subsection{Hyperparameter and Architecture Selection}
+Every candidate was trained on the training set and compared by validation macro-F1 (grid search; all values in Table~\ref{tab:grid}). For logistic regression, accuracy and macro-F1 increase with $C$ up to $C=10$ and then decrease due to over-fitting (Fig.~\ref{fig:hiper}a); class weights help in Task A (0.557 vs.\ 0.537) but not in Task B. For random forest, class weights were essential in Task A (0.492 vs.\ 0.396), with 300 trees and minimum leaf size 2.
+
+For the MLP, 18 architectures were tested (Fig.~\ref{fig:hiper}b). One or two hidden layers performed best; three layers consistently degraded macro-F1 (0.56--0.59), a sign that deeper networks over-fit the rare DRGs. The selected architecture (Fig.~\ref{fig:arch}) has two hidden layers of 256 ReLU units with dropout 0.2. The optimizer and learning rate were then tuned (Fig.~\ref{fig:train}a): Adam with a learning rate of $10^{-4}$ was best (0.687), whereas a large rate ($10^{-2}$) diverged to poor solutions and plain SGD at $10^{-2}$ converged too slowly. Fig.~\ref{fig:train}b shows the training process: training and validation losses decrease together during the first 20 epochs, after which the training loss keeps falling while the validation loss stabilizes; early stopping kept the weights of the best validation epoch (66). Class weights (0.651), square-root class weights (0.663) and batch normalization (0.561) did not improve the MLP, nor did the embedding models (pooling 0.584, LSTM 0.452 in Task A). The LSTM result is consistent with the fact that the order of secondary codes carries little information. In Task B the best MLP had a single hidden layer of 256 units.
+
+\begin{table}[!t]
+\caption{Hyperparameter search space and selected values (validation macro-F1).}
+\label{tab:grid}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.45cm}p{3.6cm}p{2.3cm}}
+\toprule
+Model & Search space & Selected (A / B) \\
+\midrule
+Log. reg. & $C\in\{0.01,0.1,1,10,100\}$; class weight $\in$\{none, balanced\} & $C$=10, bal. / $C$=10, none \\
+Random forest & trees $\in\{100,300\}$; min leaf $\in\{1,2,4\}$; class weight & 300, leaf 2, bal. / 300, leaf 1 \\
+Grad. boosting & lr $\in\{0.05,0.1,0.2\}$; leaves $\in\{15,31\}$; class weight & -- / lr 0.1, 15 \\
+MLP & layers $\in\{1,2,3\}$; units $\in\{128,256,512\}$; dropout $\in\{0.2,0.5\}$; Adam/RMSprop/SGD, lr; class weights; BatchNorm & 2$\times$256, 0.2, Adam $10^{-4}$ / 1$\times$256, 0.2, Adam $10^{-3}$, bal. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig2_hiperparametros.png}
+\caption{Experimental hyperparameter selection on the validation set. (a) Logistic regression: macro-F1 versus the inverse regularization strength $C$. (b) MLP architecture search for Task A.}
+\label{fig:hiper}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras/fig4_arquitectura.png}
+\caption{Architecture of the selected model for Task A (MLP).}
+\label{fig:arch}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig3_entrenamiento.png}
+\caption{(a) Validation macro-F1 of the selected architecture with different optimizers and learning rates. (b) Loss (solid) and accuracy (dotted) per epoch for the final MLP; the dashed line marks the epoch restored by early stopping.}
+\label{fig:train}
+\end{figure*}
+
+\subsection{Imbalance Handling}
+In Task A, class weighting was the only strategy that improved logistic regression (macro-F1 0.557 vs.\ 0.537 without balancing); over-sampling (0.511) and SMOTE (0.536) did not help, and under-sampling was clearly harmful (0.414) because it discards most of the data of frequent DRGs. SMOTE is also conceptually limited here, as it interpolates binary code indicators into meaningless fractional values. In Task B, where imbalance is moderate, all strategies produced similar results (0.918--0.930), so the simplest option (no re-sampling) was kept.
+
+\subsection{Model Comparison on the Test Set}
+Table~\ref{tab:test} and Fig.~\ref{fig:comp} report the test results of the best configuration of each family. The model of each task was selected by validation macro-F1 before looking at the test set.
+
+\begin{table}[!t]
+\caption{Test-set performance (macro averages; 95\% bootstrap CI for macro-F1). Bold: selected model.}
+\label{tab:test}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Task & Model & Acc. & Bal. acc. & Macro-F1 [95\% CI] & Top-3 & AUC \\
+\midrule
+A & Majority & 0.060 & 0.004 & 0.001 & -- & -- \\
+A & Log. reg. & 0.742 & 0.551 & 0.541 [0.50, 0.56] & 0.901 & 0.989 \\
+A & Random forest & 0.682 & 0.542 & 0.492 [0.45, 0.50] & 0.890 & 0.990 \\
+A & \textbf{MLP} & \textbf{0.832} & \textbf{0.652} & \textbf{0.654 [0.62, 0.68]} & \textbf{0.948} & \textbf{0.996} \\
+\midrule
+B & Majority & 0.503 & 0.333 & 0.223 & -- & -- \\
+B & \textbf{Log. reg.} & \textbf{0.926} & \textbf{0.910} & \textbf{0.916 [0.90, 0.93]} & -- & \textbf{0.983} \\
+B & Random forest & 0.865 & 0.825 & 0.840 [0.82, 0.86] & -- & 0.962 \\
+B & Grad. boosting & 0.919 & 0.900 & 0.908 [0.90, 0.92] & -- & 0.978 \\
+B & MLP & 0.922 & 0.907 & 0.912 [0.90, 0.92] & -- & 0.978 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig5_comparacion.png}
+\caption{Accuracy, balanced accuracy and macro-F1 of the candidate models on the test set.}
+\label{fig:comp}
+\end{figure*}
+
+\emph{Task A.} The MLP is the best model in every metric: 83.2\% accuracy and 0.654 macro-F1, 9 and 11 points above logistic regression, with non-overlapping confidence intervals. Its log-loss (0.667 vs.\ 1.008) also shows better-calibrated probabilities. Random forest performs worst among the learned models: each tree sees only a few of the 3,690 sparse features, so many relevant codes are rarely used. When the model offers a list of suggestions, the correct DRG is in the top-3 for 94.8\% and in the top-10 for 97.5\% of the discharges (Fig.~\ref{fig:topk}a), which supports its use as a coding assistant. Error analysis shows that, of the 16.8\% misclassified discharges, 7.3\% (of all cases) have the correct base DRG and only the wrong severity, 4.4\% the wrong base DRG within the correct MDC, and only 5.1\% the wrong MDC. Performance strongly depends on class frequency (Fig.~\ref{fig:topk}b): the mean per-class F1 is 0.50 for DRGs with $\leq$15 training examples and 0.88 for those with more than 60, the typical behavior of long-tailed learning~\cite{zhang2023longtail}. Including the rare DRGs that the model does not cover (counted as errors), accuracy over the whole test set is 76.9\%.
+
+\emph{Task B.} Logistic regression, gradient boosting and the MLP perform almost identically (macro-F1 0.908--0.916, overlapping intervals). Following the principle of parsimony, logistic regression was selected: it is the simplest, fastest and most interpretable model. Fig.~\ref{fig:sev}a shows that recall is 0.97 for minor, 0.92 for major and 0.84 for moderate severity; most errors occur between adjacent levels, especially moderate cases predicted as minor (11\%). The ROC curves (Fig.~\ref{fig:sev}b) show AUCs of 0.986 (minor), 0.974 (moderate) and 0.989 (major), well above the chance diagonal. The model coefficients are clinically meaningful: secondary diagnoses such as respiratory failure (J96), shock (R57), sepsis (A41) and acute kidney failure (N17) push towards major severity, while the same conditions used as \emph{principal} diagnosis push towards minor severity, which reproduces the logic of the grouper, where only secondary diagnoses act as complications.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig6_severidad.png}
+\caption{Task B with logistic regression on the test set. (a) Row-normalized confusion matrix (diagonal = recall per class, counts in parentheses). (b) One-vs-rest ROC curves.}
+\label{fig:sev}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/fig7_topk_colalarga.png}
+\caption{Task A on the test set. (a) Top-$k$ accuracy of the MLP and logistic regression. (b) Per-class F1 of the MLP versus number of training examples of each DRG.}
+\label{fig:topk}
+\end{figure*}
+
+\emph{Economic impact.} Pricing each test discharge with the FONASA 2016 price of its true and predicted DRG, the total billing estimated by the MLP differs from the real one by only $-2.2\%$, although the absolute error amounts to 11.1\% of the billing (about CLP 0.94 million per misclassified discharge), because over- and under-estimations partially cancel out. This confirms that the model should be used as an assistant with human review, and not as an automatic coder.
+
+\section{Discussion}
+\label{sec:discussion}
+Our Task A results (83.2\% top-1 and 94.8\% top-3 accuracy) are higher than those reported for text-based prediction, e.g., 52.0\% top-1 accuracy for DRG-LLaMA~\cite{wang2024drgllama}. The comparison is not direct: the text-based models predict before coding is complete and use a different DRG system, while our input is the final codes used by the grouper. Our results are consistent with code-based studies~\cite{gartner2015,islam2021deepdrg} in showing that coded data make DRG prediction highly learnable. Regarding the model family, the MLP clearly outperformed linear and tree models in the 229-class task, unlike the usual finding on tabular data~\cite{grinsztajn2022}. A plausible explanation is that our data are not ``typical'' tabular data but a sparse set of thousands of codes, closer to text, where hidden layers learn useful combinations of codes (e.g., a procedure together with a diagnosis). In the 3-class severity task, which is almost linear in the presence of complication codes, the simple logistic regression was enough. Finally, the experiments show that in this long-tailed setting class weighting is preferable to re-sampling, and that the main remaining source of error is the scarcity of examples of rare DRGs.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We built and compared ML models to predict the IR-DRG of discharges from Hospital El Pino. The objectives were met: the data quality analysis found a complete and mostly correct dataset with a long-tailed target; the input features (bag of codes plus demographic variables) and the outputs were justified by that analysis; and four model families and six imbalance strategies were compared with an experimental, validation-based selection of hyperparameters and architecture. The selected model for the full DRG is a two-layer MLP, which reaches 83.2\% accuracy, 0.654 macro-F1 and 94.8\% top-3 accuracy on unseen data; for severity, logistic regression reaches 92.6\% accuracy and 0.916 macro-F1 with interpretable coefficients. These results indicate that the model can assist clinical coders by suggesting a short list of DRGs and by flagging discharges whose coded DRG disagrees with the prediction.
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+(i) The 297 DRGs with fewer than 10 cases (7.6\% of discharges) are not modeled; a hierarchical approach (MDC $\rightarrow$ base DRG $\rightarrow$ severity) or long-tailed learning techniques such as logit adjustment and transfer learning~\cite{zhang2023longtail} could cover them. (ii) Variables used by the official grouper, such as discharge type, birth weight and length of stay, were not available and explain part of the remaining errors (e.g., among neonatal DRGs). (iii) The data come from a single hospital and period; external validation on other hospitals and years is required. (iv) Hyperparameter search used a single validation split; k-fold cross-validation and Bayesian optimization would give more robust choices. (v) Future work includes probability calibration, per-patient explanations with SHAP, attention-based (Transformer) models over the code sets or the clinical text to predict the DRG before discharge, and a cost-sensitive loss that weights errors by their price difference.
+
+\section*{Code Availability}
+The code, trained models and instructions to reproduce all results are available at \url{https://github.com/TU_USUARIO/prediccion-grd-elpino}.

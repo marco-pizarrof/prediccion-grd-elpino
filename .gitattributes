@@ -1,0 +1,2 @@
+modelos/mejor_RandomForest_tareaA.joblib filter=lfs diff=lfs merge=lfs -text
+modelos/mejor_RandomForest_tareaB.joblib filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,44 @@
+  tarea                     modelo  f1_macro_validacion  accuracy  balanced_accuracy  precision_macro  recall_macro  f1_macro   f1_macro_IC95  f1_weighted  top3_accuracy  roc_auc_ovr_macro  log_loss
+0     A        Regresión Logística               0.5571    0.7415             0.5507           0.5684        0.5507    0.5414  [0.496, 0.555]       0.7299         0.9009             0.9885    1.0076
+1     A              Random Forest               0.4917    0.6820             0.5420           0.4949        0.5420    0.4922  [0.451, 0.502]       0.6704         0.8895             0.9904    1.6570
+2     A           Red Neuronal MLP               0.6868    0.8321             0.6515           0.6903        0.6515    0.6541  [0.615, 0.675]       0.8171         0.9480             0.9959    0.6674
+3     A  Dummy (clase mayoritaria)                  NaN    0.0604             0.0044           0.0003        0.0044    0.0005             NaN       0.0069            NaN                NaN       NaN
+4     B        Regresión Logística               0.9277    0.9259             0.9095           0.9234        0.9095    0.9160  [0.904, 0.926]       0.9252            NaN             0.9829    0.2416
+5     B              Random Forest               0.8502    0.8645             0.8252           0.8686        0.8252    0.8397  [0.822, 0.855]       0.8590            NaN             0.9618    0.4068
+6     B    Gradient Boosting (HGB)               0.9087    0.9185             0.8997           0.9185        0.8997    0.9083  [0.895, 0.920]       0.9177            NaN             0.9778    0.2512
+7     B           Red Neuronal MLP               0.9218    0.9217             0.9066           0.9186        0.9066    0.9121  [0.900, 0.923]       0.9211            NaN             0.9782    0.2654
+8     B  Dummy (clase mayoritaria)                  NaN    0.5030             0.3333           0.1677        0.3333    0.2231             NaN       0.3366            NaN                NaN       NaN
+
+Modelo final elegido por validación: {'A': 'Red Neuronal MLP', 'B': 'Regresión Logística'}
+                          Tipo de resultado  Casos      %
+0                            Acierto exacto   1680  83.21
+1  Error solo en severidad (mismo GRD base)    148   7.33
+2              Error de GRD base, misma CDM     89   4.41
+3                              Error de CDM    102   5.05
+F1 medio de GRD con ≤15 casos de entrenamiento: 0.496
+F1 medio de GRD con 16-30 casos de entrenamiento: 0.657
+F1 medio de GRD con 31-60 casos de entrenamiento: 0.781
+F1 medio de GRD con >60 casos de entrenamiento: 0.882
+Tarea A AUC micro: 0.9979
+                                                   0
+Facturación real (test)                 2.877696e+09
+Facturación según modelo                2.815175e+09
+Error absoluto total                    3.188905e+08
+Error absoluto % de la facturación      1.108000e+01
+Diferencia neta %                      -2.170000e+00
+Error medio por egreso mal clasificado  9.406798e+05
+
+=== EJEMPLO DE PREDICCIÓN ===
+Edad: 74 | Sexo: Hombre
+Diagnósticos: ['I50.1', 'J96.09', 'I49.5', 'I48.2', 'I25.2', 'I10', 'D50.8', 'K29.9', 'K44.9', 'E66.9', 'M10.99', 'K40.9', 'E11.9', 'Z95.0', 'Z92.1', 'Z91.1', 'Z86.4', 'Z53.1']
+Procedimientos: ['88.72', '89.52', '87.44', '45.13', '38.93', '38.91', '57.94', '00.13', '99.18', '99.19'] ...
+GRD real: 054123 - MH INSUFICIENCIA CARDIACA W/MCC
+GRD sugerido                                                            Descripción  Probabilidad
+      054123                                        MH INSUFICIENCIA CARDIACA W/MCC        0.9897
+      054122                                         MH INSUFICIENCIA CARDIACA W/CC        0.0098
+      044213 MH OTROS SIGNOS, SÍNTOMAS Y DIAGNÓSTICOS DE APARATO RESPIRATORIO W/MCC        0.0003
+
+Accuracy sobre el 100% del test (GRD raros = error): 0.7689  (2019 de 2185 egresos pertenecen a los 229 GRD modelados)
+{'final': {'A': 'Red Neuronal MLP', 'B': 'Regresión Logística'}, 'accuracy_end_to_end_A': 0.7688787185354691, 'auc_micro_A': 0.9979163212594797, 'topk_final_A': {1: 0.8320950965824666, 2: 0.9217434373452204, 3: 0.9479940564635958, 4: 0.9574046557701833, 5: 0.9613670133729569, 6: 0.966319960376424, 7: 0.9687964338781575, 8: 0.9707776126795443, 9: 0.9727587914809311, 10: 0.9752352649826647}}
+
+>>> Evaluación final terminada.

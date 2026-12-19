@@ -1,0 +1,5 @@
+Tipo de resultado,Casos,%
+Acierto exacto,1680,83.21
+Error solo en severidad (mismo GRD base),148,7.33
+"Error de GRD base, misma CDM",89,4.41
+Error de CDM,102,5.05

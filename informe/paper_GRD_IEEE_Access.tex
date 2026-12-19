@@ -1,0 +1,52 @@
+% =============================================================================
+% paper_GRD_IEEE_Access.tex — versión para la PLANTILLA IEEE ACCESS de Overleaf
+% https://www.overleaf.com/latex/templates/ieee-access-latex-template/cdxrhtbjgszv
+% Requiere el archivo ieeeaccess.cls que viene con la plantilla.
+% Subir junto a: contenido_paper.tex, referencias.bib y la carpeta figuras/
+% =============================================================================
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2017.DOI}
+
+\title{Predicting Diagnosis-Related Groups from Coded Clinical Data with Machine Learning: A Case Study at a Chilean Public Hospital}
+
+\author{\uppercase{Marco Pizarro}\authorrefmark{1},
+\uppercase{Antonio Gonzales}\authorrefmark{1},
+\uppercase{Diego Pe\~na}\authorrefmark{1}, and
+\uppercase{Francisco Corval\'an}\authorrefmark{1}}
+\address[1]{Faculty of Engineering, Universidad Andr\'es Bello, Santiago, Chile (Course MSI608, Advanced Topics in Data Science)}
+
+\markboth
+{Marco Pizarro \headeretal: Predicting DRGs from Coded Clinical Data with Machine Learning}
+{Marco Pizarro \headeretal: Predicting DRGs from Coded Clinical Data with Machine Learning}
+
+\corresp{Corresponding author: Marco Pizarro.}
+
+\begin{abstract}
+Diagnosis-Related Groups (DRGs) determine how Chilean public hospitals are reimbursed, and coding errors directly affect their income. This study compares machine learning models that predict the IR-DRG of a hospital discharge from its ICD-10 diagnoses, ICD-9-CM procedures, age and sex, using 14,561 discharges from Hospital El Pino. A data quality analysis showed a complete and mostly correct dataset with a long-tailed target of 526 DRGs. Discharges were represented as a sparse bag of 3,690 code features, and two tasks were defined: the full DRG (229 classes with at least 10 cases) and its severity level (3 classes). Logistic regression, random forest, gradient boosting and multilayer perceptrons (MLP) were compared, together with six imbalance-handling strategies, selecting hyperparameters and architecture on a stratified validation set and reporting results on a held-out test set. For the full DRG, a two-layer MLP achieved 83.2\% accuracy, a macro-F1 of 0.654 and 94.8\% top-3 accuracy, clearly outperforming the other models. For severity, logistic regression achieved 92.6\% accuracy and a macro-F1 of 0.916 with clinically interpretable coefficients. Class weighting was more effective than re-sampling, and performance decreased for rare DRGs. The models can support clinical coders by suggesting a short list of likely DRGs.
+\end{abstract}
+
+\begin{keywords}
+Class imbalance, deep learning, diagnosis-related groups, health informatics, long-tailed classification, machine learning, multilayer perceptron.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\input{contenido_paper}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\EOD
+
+\end{document}

@@ -1,0 +1,10 @@
+Verificación,Casos,Detalle,Decisión
+Diagnósticos no encontrados en catálogo CIE-10,2,"U08.9, U09.9","Códigos COVID (U08/U09) posteriores a la versión 2013 del catálogo: válidos, se mantienen"
+Procedimientos no encontrados en catálogo CIE-9-CM,0,-,OK
+GRD no encontrados en tabla IR-GRD v3.1,0,-,OK
+Edad > 105 años (imposible/improbable),1,121,Se reemplaza por la mediana de su CDM
+Hombres con GRD de embarazo (CDM 14),0,-,OK
+Neonatos (CDM 15) con edad > 0,0,-,OK
+Filas duplicadas exactas,144,-,Se mantienen: perfiles clínicos frecuentes (ej. parto normal)
+Egresos con un procedimiento repetido,817,-,Válido (ej. sesiones repetidas); binario 0/1
+Egresos con un diagnóstico repetido,0,-,OK

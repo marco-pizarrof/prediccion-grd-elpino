@@ -1,0 +1,7 @@
+Variable,Tipo,Valores distintos
+Diag01..Diag35,Categórica nominal (CIE-10),3648
+Proced01..Proced30,Categórica nominal (CIE-9-CM),903
+Edad,Numérica discreta,103
+Sexo,Categórica binaria,2
+GRD,Categórica nominal (objetivo A),526
+Severidad (dígito 6 del GRD),Categórica ordinal (objetivo B),3

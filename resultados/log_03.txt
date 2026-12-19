@@ -1,0 +1,110 @@
+TensorFlow versión: 2.22.0
+Variables de entrada: 3690
+
+Experimento 1 - Arquitectura MLP - Tarea A
+  MLP capas=1 neuronas=128 dropout=0.2                    F1-macro=0.6593 Acc=0.8257 épocas=21 params=501,989
+  MLP capas=1 neuronas=128 dropout=0.5                    F1-macro=0.6513 Acc=0.8237 épocas=28 params=501,989
+  MLP capas=1 neuronas=256 dropout=0.2                    F1-macro=0.6478 Acc=0.8197 épocas=20 params=1,003,749
+  MLP capas=1 neuronas=256 dropout=0.5                    F1-macro=0.6580 Acc=0.8276 épocas=21 params=1,003,749
+  MLP capas=1 neuronas=512 dropout=0.2                    F1-macro=0.6302 Acc=0.8113 épocas=13 params=2,007,269
+  MLP capas=1 neuronas=512 dropout=0.5                    F1-macro=0.6345 Acc=0.8167 épocas=15 params=2,007,269
+  MLP capas=2 neuronas=128 dropout=0.2                    F1-macro=0.6179 Acc=0.8118 épocas=15 params=518,501
+  MLP capas=2 neuronas=128 dropout=0.5                    F1-macro=0.6392 Acc=0.8296 épocas=28 params=518,501
+  MLP capas=2 neuronas=256 dropout=0.2                    F1-macro=0.6664 Acc=0.8276 épocas=12 params=1,069,541
+  MLP capas=2 neuronas=256 dropout=0.5                    F1-macro=0.6661 Acc=0.8361 épocas=21 params=1,069,541
+  MLP capas=2 neuronas=512 dropout=0.2                    F1-macro=0.6165 Acc=0.8024 épocas=9 params=2,269,925
+  MLP capas=2 neuronas=512 dropout=0.5                    F1-macro=0.6357 Acc=0.8182 épocas=13 params=2,269,925
+  MLP capas=3 neuronas=128 dropout=0.2                    F1-macro=0.6035 Acc=0.8058 épocas=13 params=535,013
+  MLP capas=3 neuronas=128 dropout=0.5                    F1-macro=0.5650 Acc=0.7969 épocas=49 params=535,013
+  MLP capas=3 neuronas=256 dropout=0.2                    F1-macro=0.6018 Acc=0.8024 épocas=11 params=1,135,333
+  MLP capas=3 neuronas=256 dropout=0.5                    F1-macro=0.5903 Acc=0.8034 épocas=22 params=1,135,333
+  MLP capas=3 neuronas=512 dropout=0.2                    F1-macro=0.5632 Acc=0.7811 épocas=9 params=2,532,581
+  MLP capas=3 neuronas=512 dropout=0.5                    F1-macro=0.5897 Acc=0.8034 épocas=16 params=2,532,581
+
+Experimento 1 - Arquitectura MLP - Tarea B
+  MLP capas=1 neuronas=128 dropout=0.2                    F1-macro=0.9170 Acc=0.9272 épocas=10 params=472,835
+  MLP capas=1 neuronas=128 dropout=0.5                    F1-macro=0.9175 Acc=0.9281 épocas=12 params=472,835
+  MLP capas=1 neuronas=256 dropout=0.2                    F1-macro=0.9205 Acc=0.9299 épocas=10 params=945,667
+  MLP capas=1 neuronas=256 dropout=0.5                    F1-macro=0.9185 Acc=0.9281 épocas=11 params=945,667
+  MLP capas=1 neuronas=512 dropout=0.2                    F1-macro=0.9124 Acc=0.9231 épocas=9 params=1,891,331
+  MLP capas=1 neuronas=512 dropout=0.5                    F1-macro=0.9150 Acc=0.9249 épocas=10 params=1,891,331
+  MLP capas=2 neuronas=128 dropout=0.2                    F1-macro=0.8912 Acc=0.9057 épocas=7 params=489,347
+  MLP capas=2 neuronas=128 dropout=0.5                    F1-macro=0.9103 Acc=0.9208 épocas=10 params=489,347
+  MLP capas=2 neuronas=256 dropout=0.2                    F1-macro=0.9049 Acc=0.9162 épocas=8 params=1,011,459
+  MLP capas=2 neuronas=256 dropout=0.5                    F1-macro=0.8944 Acc=0.9089 épocas=8 params=1,011,459
+  MLP capas=2 neuronas=512 dropout=0.2                    F1-macro=0.8715 Acc=0.8892 épocas=6 params=2,153,987
+  MLP capas=2 neuronas=512 dropout=0.5                    F1-macro=0.8998 Acc=0.9112 épocas=8 params=2,153,987
+  MLP capas=3 neuronas=128 dropout=0.2                    F1-macro=0.8932 Acc=0.9066 épocas=8 params=505,859
+  MLP capas=3 neuronas=128 dropout=0.5                    F1-macro=0.9043 Acc=0.9162 épocas=9 params=505,859
+  MLP capas=3 neuronas=256 dropout=0.2                    F1-macro=0.8737 Acc=0.8887 épocas=6 params=1,077,251
+  MLP capas=3 neuronas=256 dropout=0.5                    F1-macro=0.8942 Acc=0.9080 épocas=8 params=1,077,251
+  MLP capas=3 neuronas=512 dropout=0.2                    F1-macro=0.8810 Acc=0.8924 épocas=6 params=2,416,643
+  MLP capas=3 neuronas=512 dropout=0.5                    F1-macro=0.8943 Acc=0.9066 épocas=8 params=2,416,643
+
+Experimento 2 - Optimizadores - Tarea A (arquitectura 2x256, do=0.2)
+  MLP adam lr=0.01                                        F1-macro=0.4426 Acc=0.7068 épocas=8 params=1,069,541
+  MLP adam lr=0.0001                                      F1-macro=0.6868 Acc=0.8390 épocas=71 params=1,069,541
+  MLP rmsprop lr=0.001                                    F1-macro=0.6322 Acc=0.8118 épocas=14 params=1,069,541
+  MLP sgd lr=0.01                                         F1-macro=0.4411 Acc=0.7390 épocas=150 params=1,069,541
+  MLP sgd lr=0.1                                          F1-macro=0.6236 Acc=0.8187 épocas=49 params=1,069,541
+
+Experimento 2 - Optimizadores - Tarea B (arquitectura 1x256, do=0.2)
+  MLP adam lr=0.01                                        F1-macro=0.8732 Acc=0.8892 épocas=6 params=945,667
+  MLP adam lr=0.0001                                      F1-macro=0.9177 Acc=0.9277 épocas=32 params=945,667
+  MLP rmsprop lr=0.001                                    F1-macro=0.9074 Acc=0.9203 épocas=10 params=945,667
+  MLP sgd lr=0.01                                         F1-macro=0.9146 Acc=0.9258 épocas=150 params=945,667
+  MLP sgd lr=0.1                                          F1-macro=0.9142 Acc=0.9254 épocas=24 params=945,667
+
+Experimento 3 - Desbalance y BatchNorm - Tarea A (adam lr=0.0001)
+  MLP + class_weight balanced                             F1-macro=0.6506 Acc=0.8068 épocas=72 params=1,069,541
+  MLP + class_weight sqrt(balanced)                       F1-macro=0.6632 Acc=0.8257 épocas=61 params=1,069,541
+  MLP + BatchNorm                                         F1-macro=0.5609 Acc=0.7737 épocas=40 params=1,071,589
+
+Experimento 3 - Desbalance y BatchNorm - Tarea B (adam lr=0.001)
+  MLP + class_weight balanced                             F1-macro=0.9218 Acc=0.9304 épocas=11 params=945,667
+  MLP + class_weight sqrt(balanced)                       F1-macro=0.9209 Acc=0.9299 épocas=10 params=945,667
+  MLP + BatchNorm                                         F1-macro=0.9034 Acc=0.9158 épocas=9 params=946,691
+
+Experimento 4 - Embeddings - Tarea A
+  Embedding(64) + pooling                                 F1-macro=0.5840 Acc=0.7900 épocas=25 params=313,061
+  Embedding(64) + lstm                                    F1-macro=0.4524 Acc=0.7192 épocas=18 params=346,085
+
+Experimento 4 - Embeddings - Tarea B
+  Embedding(64) + pooling                                 F1-macro=0.9068 Acc=0.9190 épocas=10 params=254,979
+  Embedding(64) + lstm                                    F1-macro=0.9118 Acc=0.9235 épocas=10 params=288,003
+Mejor MLP Tarea A: config=(2, 256, 0.2) opt=('adam', 0.0001) F1-macro val=0.6868  (MLP adam lr=0.0001)
+Model: "MLP_2x256_do0.2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ dense (Dense)                   │ (None, 256)            │       944,896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 256)            │        65,792 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 229)            │        58,853 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 3,208,625 (12.24 MB)
+ Trainable params: 1,069,541 (4.08 MB)
+ Non-trainable params: 0 (0.00 B)
+ Optimizer params: 2,139,084 (8.16 MB)
+Mejor MLP Tarea B: config=(1, 256, 0.2) opt=('adam', 0.001) F1-macro val=0.9218  (MLP + class_weight balanced)
+Model: "MLP_1x256_do0.2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ dense (Dense)                   │ (None, 256)            │       944,896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 3)              │           771 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 2,837,003 (10.82 MB)
+ Trainable params: 945,667 (3.61 MB)
+ Non-trainable params: 0 (0.00 B)
+ Optimizer params: 1,891,336 (7.21 MB)
+
+>>> Redes neuronales terminadas.
