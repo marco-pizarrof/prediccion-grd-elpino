@@ -1,7 +1,7 @@
 % =============================================================================
 % contenido_paper.tex — Cuerpo del paper (se incluye desde los dos archivos
 % principales: paper_GRD_IEEE_Access.tex y paper_GRD_IEEEtran.tex).
-% Todas las cifras provienen de Proyecto1_GRD/resultados/tablas/*.csv
+% Todas las cifras provienen de resultados/tablas/*.csv
 % =============================================================================
 
 \section{Introduction}
@@ -36,6 +36,7 @@ The dataset contains 14,561 discharges with 68 columns: 35 diagnosis fields (ICD
 \label{tab:desc}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrr}
 \toprule
 Variable & Mean & SD & Min & Q1 & Median & Q3/Max \\
@@ -187,4 +188,4 @@ We built and compared ML models to predict the IR-DRG of discharges from Hospita
 (i) The 297 DRGs with fewer than 10 cases (7.6\% of discharges) are not modeled; a hierarchical approach (MDC $\rightarrow$ base DRG $\rightarrow$ severity) or long-tailed learning techniques such as logit adjustment and transfer learning~\cite{zhang2023longtail} could cover them. (ii) Variables used by the official grouper, such as discharge type, birth weight and length of stay, were not available and explain part of the remaining errors (e.g., among neonatal DRGs). (iii) The data come from a single hospital and period; external validation on other hospitals and years is required. (iv) Hyperparameter search used a single validation split; k-fold cross-validation and Bayesian optimization would give more robust choices. (v) Future work includes probability calibration, per-patient explanations with SHAP, attention-based (Transformer) models over the code sets or the clinical text to predict the DRG before discharge, and a cost-sensitive loss that weights errors by their price difference.
 
 \section*{Code Availability}
-The code, trained models and instructions to reproduce all results are available at \url{https://github.com/TU_USUARIO/prediccion-grd-elpino}.
+The code, trained models and instructions to reproduce all results are available at \url{https://github.com/marco-pizarrof/prediccion-grd-elpino}.

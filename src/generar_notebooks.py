@@ -15,7 +15,7 @@ DESTINO = os.path.join(os.path.dirname(SRC), "notebooks")    # carpeta notebooks
 os.makedirs(DESTINO, exist_ok=True)
 
 ARCHIVOS = ["01_analisis_exploratorio.py", "02_modelos_clasicos.py", "03_red_neuronal.py",
-            "04_evaluacion_final.py", "05_figuras_paper.py", "predecir.py"]
+            "04_evaluacion_final.py", "05_figuras_paper.py", "06_resumen_modelos.py", "predecir.py"]
 
 for nombre in ARCHIVOS:
     texto = open(os.path.join(SRC, nombre), encoding="utf-8").read()

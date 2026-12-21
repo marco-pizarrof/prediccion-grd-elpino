@@ -1,0 +1,12 @@
+# Entorno virtual de Python (cada persona lo crea con: pip install -r requirements.txt)
+.venv/
+# Archivos temporales de Python, Jupyter, macOS y PyCharm
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+# Archivos intermedios de LaTeX
+*.aux
+*.log
+*.bbl
+*.blg

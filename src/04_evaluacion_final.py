@@ -342,3 +342,77 @@ resumen = {"final": {t: NOMBRE_LINDO[f] for t, f in FINAL.items()},
 u.guardar_json(resumen, "final_resumen.json")
 print(resumen)
 print("\n>>> Evaluación final terminada.")
+
+# %% [12] GRÁFICO DE DECISIÓN: todos los modelos con todas sus métricas (test)
+# Cada fila es un modelo y cada columna una métrica. El color va de claro (peor)
+# a oscuro (mejor) DENTRO de cada columna, para comparar los modelos de un vistazo.
+# La primera columna es el F1-macro de VALIDACIÓN: es la que decide el modelo final.
+comp = pd.read_csv(os.path.join(u.CARPETA_TABLAS, "final_comparacion_test.csv"))
+
+CARACTERISTICAS = {                                        # tipo de modelo e interpretabilidad
+    "Regresión Logística": "ML lineal · interpretable",
+    "Random Forest": "ML ensemble de árboles · interpretabilidad media",
+    "Gradient Boosting (HGB)": "ML ensemble de árboles · interpretabilidad media",
+    "Red Neuronal MLP": "Deep learning · caja negra",
+    "Dummy (clase mayoritaria)": "Línea base · no aprende",
+}
+COLUMNAS = [("f1_macro_validacion", "F1-macro\nVALIDACIÓN\n(decide)"), ("accuracy", "Accuracy"),
+            ("precision_macro", "Precision\nmacro"), ("recall_macro", "Recall\nmacro"),
+            ("f1_macro", "F1-macro\ntest"), ("balanced_accuracy", "Balanced\naccuracy"),
+            ("top3_accuracy", "Top-3"), ("roc_auc_ovr_macro", "ROC-AUC"), ("log_loss", "Log-loss\n(menor = mejor)")]
+MOTIVO = {
+    "A": "Elegida la MLP: mejor en TODAS las métricas y su IC 95% del F1 no se traslapa con los demás modelos.",
+    "B": "Elegida la Regresión Logística: mejor F1 en validación; empata con MLP y Boosting en test, "
+         "pero es la más simple e interpretable.",
+}
+
+fig, axes = plt.subplots(2, 1, figsize=(15, 10.5), gridspec_kw={"height_ratios": [4, 5]})
+for ax, tarea, titulo in [(axes[0], "A", "TAREA A · GRD completo (229 clases)"),
+                          (axes[1], "B", "TAREA B · Severidad (3 clases)")]:
+    t = comp[comp.tarea == tarea].copy()
+    t["orden"] = t.f1_macro_validacion.fillna(-1)          # el Dummy (sin validación) queda al final
+    t = t.sort_values("orden", ascending=False).reset_index(drop=True)
+    cols = [(c, n) for c, n in COLUMNAS if t[c].notna().any()]   # la Tarea B no tiene top-3
+    valores = t[[c for c, _ in cols]].to_numpy(dtype=float)
+    # Normalizamos cada columna a [0, 1] (1 = mejor) solo para el COLOR; el texto muestra el valor real
+    color = np.full(valores.shape, np.nan)
+    es_dummy = t.modelo.str.startswith("Dummy").to_numpy()   # la línea base no entra en la escala de color
+    for j, (c, _) in enumerate(cols):
+        v = valores[:, j]
+        lo, hi = np.nanmin(v[~es_dummy]), np.nanmax(v[~es_dummy])
+        color[:, j] = (v - lo) / (hi - lo) if hi > lo else 1.0
+        if c == "log_loss":                                 # en log-loss, menor es mejor
+            color[:, j] = 1 - color[:, j]
+        color[es_dummy, j] = np.nan                         # Dummy en gris claro: solo referencia
+    mapa = plt.get_cmap("Blues").copy()
+    mapa.set_bad("#f2f2f2")                                 # celdas sin color (Dummy) en gris muy claro
+    ax.imshow(np.ma.masked_invalid(color), cmap=mapa, vmin=-0.25, vmax=1.1, aspect="auto")
+    for i in range(valores.shape[0]):
+        for j in range(valores.shape[1]):
+            v = valores[i, j]
+            texto = "–" if np.isnan(v) else f"{v + 1e-9:.3f}"      # 1e-9: redondeo 0,9095 -> 0,910 como en el paper
+            ax.text(j, i, texto, ha="center", va="center", fontsize=10,
+                    color="white" if (not np.isnan(color[i, j]) and color[i, j] > 0.6) else "#191919")
+    elegido = NOMBRE_LINDO[FINAL[tarea]]
+    etiquetas = []
+    for i, m in enumerate(t.modelo):
+        marca = "[ELEGIDO]  " if m == elegido else ""
+        etiquetas.append(f"{marca}{m}\n{CARACTERISTICAS.get(m, '')}")
+        if m == elegido:                                    # recuadro alrededor de la fila elegida
+            ax.add_patch(plt.Rectangle((-0.5, i - 0.5), len(cols), 1, fill=False, edgecolor="#e07b39", linewidth=3))
+    ax.set_yticks(range(len(t)))
+    ax.set_yticklabels(etiquetas, fontsize=10)
+    ax.set_xticks(range(len(cols)))
+    ax.set_xticklabels([n for _, n in cols], fontsize=9.5)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title(titulo, fontsize=13, loc="left", pad=48)
+    ax.set_xlabel(MOTIVO[tarea], fontsize=10.5, color="#404040")
+    ax.grid(False)
+fig.suptitle("Comparación de TODOS los modelos en el conjunto de prueba (color más oscuro = mejor en esa métrica)",
+             fontsize=13, x=0.01, ha="left")
+fig.tight_layout()
+u.guardar_figura(fig, "final_09_decision_modelos")
+plt.show()
